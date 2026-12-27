@@ -20,7 +20,7 @@ export const NOUVELLES_PHOTOS: Photo[] = [
     srcSet: tailles('noel-groupe-salle', [480, 960, 1204]),
     width: 1204,
     height: 1600,
-    alt: 'Photo de groupe dans la salle de danse, avec bonnets de Noël et serre-têtes de fête',
+    alt: 'Photo de groupe dans la salle de danse, avec bonnets de Noël et serre-têtes de fête — dernier cours de 2026, samedi 12 décembre, Salle Marypomme',
     format: 'grand',
   },
   {
@@ -28,7 +28,7 @@ export const NOUVELLES_PHOTOS: Photo[] = [
     srcSet: tailles('noel-gouter-vestiaire', [480, 960, 1600]),
     width: 1600,
     height: 900,
-    alt: 'Pause gourmande de Noël dans le vestiaire, à côté du sapin',
+    alt: 'Pause gourmande de Noël dans le vestiaire, à côté du sapin — samedi 12 décembre 2026, Salle Marypomme',
     format: 'large',
   },
 ];

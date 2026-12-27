@@ -5,7 +5,7 @@ const VIDEOS = [
     src: '/videos/noel-danse.mp4',
     poster: '/videos/noel-danse-poster.jpg',
     title: 'Danse en bonnets de Noël',
-    desc: 'Des danseurs à l’œuvre en salle, coiffés de bonnets de Noël.',
+    desc: 'Dernier cours de 2026, samedi 12 décembre, à la Salle Marypomme : on danse coiffés de bonnets de Noël.',
   },
   {
     src: '/videos/breizh-pevele-video-1.mp4',
