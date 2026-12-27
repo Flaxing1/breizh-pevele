@@ -2,7 +2,7 @@ import { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://breizh-pevele.vercel.app';
-  const lastModified = new Date('2026-06-27');
+  const lastModified = new Date('2026-12-27');
 
   return [
     {

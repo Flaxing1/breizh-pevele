@@ -202,6 +202,20 @@ body {
   .masonry-grid { columns: 1; }
 }
 
+/* ── Grille de la page Galerie ────────────────────────────── */
+.galerie-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-auto-rows: 200px;
+  grid-auto-flow: dense;
+  gap: 0.75rem;
+}
+.galerie-haute { grid-row: span 2; }
+/* Sur une seule colonne, une vignette large déformerait la grille. */
+@media (min-width: 500px) {
+  .galerie-large { grid-column: span 2; }
+}
+
 /* ── Lightbox ─────────────────────────────────────────────── */
 .lightbox {
   position: fixed;
@@ -240,6 +254,10 @@ body {
   gap: 1rem;
   flex-wrap: wrap;
   animation: fadeInUp 0.5s ease;
+}
+
+.rgpd-banner > div:first-child {
+  flex-basis: 16rem;
 }
 
 /* ── Navigation ───────────────────────────────────────────── */

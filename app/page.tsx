@@ -5,8 +5,10 @@ import Footer from '@/components/Footer';
 import Videos from '@/components/Videos';
 import Image from 'next/image';
 import Link from 'next/link';
+import { NOUVELLES_PHOTOS } from './galerie/photos';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/' },
   title: 'Breizh Pévèle | Danse & Musique Bretonne à Orchies (59)',
   description: "Cours de danse bretonne et musique celtique tous les samedis à Orchies (Nord). Rejoignez l'association Breizh Pévèle pour découvrir le Fest-Noz en Pévèle !",
 };
@@ -32,7 +34,7 @@ const sections = [
     href: '/galerie',
     icon: '/icon-galerie.png',
     title: 'Galerie Photos',
-    desc: 'Revivez l\'ambiance de nos cours et soirées en images. 41 photos de moments partagés.',
+    desc: 'Revivez l\'ambiance de nos cours et soirées en images. Photos et vidéos de moments partagés.',
     cta: 'Voir la galerie →',
     accent: '#0E676D',
   },
@@ -54,10 +56,9 @@ const jsonLd = {
   url: 'https://breizh-pevele.vercel.app',
   logo: 'https://breizh-pevele.vercel.app/logo.png',
   image: 'https://breizh-pevele.vercel.app/og-image.jpg',
-  telephone: '',
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Salle Marypomme — Oiseau Lyre',
+    streetAddress: '18 rue Gaston Leroy',
     addressLocality: 'Orchies',
     postalCode: '59310',
     addressCountry: 'FR',
@@ -73,12 +74,12 @@ const jsonLd = {
     opens: '15:00',
     closes: '17:00',
   },
+  email: 'breizhpevele@gmail.com',
   sameAs: [
     'https://www.facebook.com/p/Breizh-P%C3%A9v%C3%A8le-61555861410250/',
     'https://www.instagram.com/breizh_pevele',
   ],
   sport: 'Danse bretonne',
-  isAccessibleForFree: true,
 };
 
 export default function Home() {
@@ -165,15 +166,18 @@ export default function Home() {
                 Voir tout →
               </Link>
             </div>
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
               {[
+                ...NOUVELLES_PHOTOS.map(({ src, alt }) => ({ src, alt })),
+                ...[
                 '/photos/38f45ba9-cd83-4e6e-9fbe-f7d585b6552c.webp',
                 '/photos/455576cf-1d28-452b-8119-1ec806e1eae9.webp',
                 '/photos/8877c57e-e0b2-46c7-a801-49cfc22b76ef.webp',
-                '/photos/95db3996-ded5-41b3-95b5-2ce9321565a1.webp',
+                '/photos/b4d076fa-9033-4177-976a-f634fc3e908e.webp',
                 '/photos/b06e1302-e18d-4622-991c-4dd174315055.webp',
                 '/photos/766feb11-f386-414f-b919-2b5cd684af45.webp',
-              ].map((src, i) => (
+                ].map((src, i) => ({ src, alt: `Breizh Pévèle - danse bretonne - photo ${i + 1}` })),
+              ].map(({ src, alt }, i) => (
                 <Link
                   href="/galerie"
                   key={src}
@@ -183,8 +187,9 @@ export default function Home() {
                 >
                   <Image
                     src={src}
-                    alt={`Breizh Pévèle - danse bretonne - photo ${i + 1}`}
+                    alt={alt}
                     fill
+                    sizes="(max-width: 768px) 50vw, 280px"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
                   />

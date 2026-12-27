@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Politique de Confidentialité | Breizh Pevele',
+  alternates: { canonical: '/politique-confidentialite' },
+  title: 'Politique de Confidentialité',
   description: 'Politique de confidentialité et gestion des cookies de l\'association Breizh Pevele',
   robots: { index: false, follow: false },
 };

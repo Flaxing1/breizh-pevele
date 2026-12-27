@@ -4,8 +4,10 @@ import Footer from '@/components/Footer';
 import Image from 'next/image';
 
 export const metadata: Metadata = {
-  title: 'Nos Cours de Danse Bretonne | Breizh Pévèle — Orchies',
-  description: 'Cours de danse bretonne tous les samedis à Orchies (Nord 59). Cercle, gavotte, suite d\'ensemble. Ouvert à tous, débutants bienvenus. Premier cours gratuit !',
+  title: { absolute: 'Cours de danse bretonne à Orchies (59) | Breizh Pévèle' },
+  description: 'Cours de danse bretonne le samedi de 15h à 17h à Orchies. Dès 10 ans, débutants bienvenus, premier cours gratuit. 30 € par an + 1 € d’adhésion.',
+  alternates: { canonical: '/nos-cours' },
+  openGraph: { type: 'website', locale: 'fr_FR', siteName: 'Breizh Pévèle', url: '/nos-cours', title: 'Cours de danse bretonne à Orchies (59) | Breizh Pévèle', description: 'Cours de danse bretonne le samedi de 15h à 17h à Orchies. Dès 10 ans, débutants bienvenus, premier cours gratuit. 30 € par an + 1 € d’adhésion.', images: ['/og-image.jpg'] },
 };
 
 const infoCards = [
@@ -22,6 +24,14 @@ const danses = [
   { nom: 'Suite d\'ensemble', desc: 'Enchaînement de figures choreographiques en groupe. Le travail collectif au cœur !', difficulte: 'Tous niveaux', emoji: '🎪' },
   { nom: 'Plinn', desc: 'Danse des montagnes du Centre-Bretagne. Tempo rapide et pas bondissants.', difficulte: 'Avancé', emoji: '🏔️' },
   { nom: 'Bal Breton', desc: 'Soirées festives où toutes les danses apprises se retrouvent. La fête bretonne !', difficulte: 'Tous niveaux', emoji: '🎉' },
+];
+
+const faq = [
+  ['Quand ont lieu les cours de danse bretonne ?', 'Tous les samedis de 15h à 17h. Il n’y a pas cours pendant les vacances scolaires.'],
+  ['Où se déroulent les cours ?', 'À la Salle Marypomme — Oiseau Lyre, 18 rue Gaston Leroy, 59310 Orchies.'],
+  ['Faut-il déjà savoir danser ?', 'Non. Les débutants sont les bienvenus, tous les niveaux sont accueillis à partir de 10 ans.'],
+  ['Combien coûtent les cours ?', 'Le tarif est de 30 € par an, plus 1 € d’adhésion. Le premier cours est gratuit.'],
+  ['Comment s’inscrire ?', 'En ligne sur HelloAsso, ou en écrivant à breizhpevele@gmail.com.'],
 ];
 
 const diffColors: Record<string, string> = {
@@ -60,15 +70,6 @@ export default function NosCoursPage() {
                 🎉 Premier cours GRATUIT — Venez essayer !
               </span>
             </div>
-          </div>
-        </section>
-
-        {/* Annonce rentrée septembre */}
-        <section className="py-6" style={{ background: '#BA9C5A' }}>
-          <div className="max-w-4xl mx-auto px-4 text-center">
-            <p style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 800, fontSize: '1rem', color: 'white', margin: 0 }}>
-              🎉 <strong>Rentrée 2026 !</strong> Le premier cours de septembre a lieu le <strong>samedi 12 septembre</strong> à 15h — venez nombreux !
-            </p>
           </div>
         </section>
 
@@ -189,6 +190,29 @@ export default function NosCoursPage() {
               ))}
             </div>
           </div>
+        </section>
+
+        {/* Questions fréquentes */}
+        <section className="py-16" style={{ background: '#f5f3f0' }} aria-labelledby="faq-heading">
+          <div className="max-w-3xl mx-auto px-4">
+            <h2 id="faq-heading" className="text-center" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 900, fontSize: '2rem', color: '#1A1A1A', marginBottom: '2rem' }}>
+              Questions <span style={{ color: '#0E676D' }}>fréquentes</span>
+            </h2>
+            {faq.map(([question, reponse]) => (
+              <div key={question} className="rounded-2xl p-5 mb-3" style={{ background: 'white' }}>
+                <h3 style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 800, fontSize: '1rem', color: '#1A1A1A', marginBottom: '0.4rem' }}>{question}</h3>
+                <p style={{ fontFamily: 'var(--font-opensans)', fontSize: '0.95rem', color: '#4a4a4a', lineHeight: 1.65 }}>{reponse}</p>
+              </div>
+            ))}
+          </div>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              mainEntity: faq.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })),
+            }) }}
+          />
         </section>
 
         {/* CTA Inscription */}

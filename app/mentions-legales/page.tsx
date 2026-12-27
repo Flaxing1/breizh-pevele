@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Mentions Légales | Breizh Pevele',
+  alternates: { canonical: '/mentions-legales' },
+  title: 'Mentions Légales',
   description: 'Mentions légales de l\'association Breizh Pevele - Association de musiques et danses bretonnes à Orchies (59310)',
   robots: { index: false, follow: false },
 };

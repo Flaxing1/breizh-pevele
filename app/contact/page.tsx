@@ -4,8 +4,10 @@ import Footer from '@/components/Footer';
 import Image from 'next/image';
 
 export const metadata: Metadata = {
-  title: 'Contact | Breizh Pévèle — Danse Bretonne Orchies',
-  description: 'Contactez l\'association Breizh Pévèle à Orchies (Nord 59). Inscription aux cours de danse bretonne, renseignements, partenariats.',
+  title: { absolute: 'Contact et accès à Orchies | Breizh Pévèle' },
+  description: 'Contactez l’association Breizh Pévèle à Orchies (Nord 59) : inscription aux cours de danse bretonne, renseignements, partenariats.',
+  alternates: { canonical: '/contact' },
+  openGraph: { type: 'website', locale: 'fr_FR', siteName: 'Breizh Pévèle', url: '/contact', title: 'Contact et accès à Orchies | Breizh Pévèle', description: 'Contactez l’association Breizh Pévèle à Orchies (Nord 59) : inscription aux cours de danse bretonne, renseignements, partenariats.', images: ['/og-image.jpg'] },
 };
 
 export default function ContactPage() {

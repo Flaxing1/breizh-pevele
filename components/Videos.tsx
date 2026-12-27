@@ -2,6 +2,12 @@ import Link from 'next/link';
 
 const VIDEOS = [
   {
+    src: '/videos/noel-danse.mp4',
+    poster: '/videos/noel-danse-poster.jpg',
+    title: 'Danse en bonnets de Noël',
+    desc: 'Des danseurs à l’œuvre en salle, coiffés de bonnets de Noël.',
+  },
+  {
     src: '/videos/breizh-pevele-video-1.mp4',
     poster: '/videos/breizh-pevele-video-1-poster.jpg',
     title: 'La ronde en musique',
@@ -24,7 +30,19 @@ const VIDEOS = [
 export default function Videos({ dark = false }: { dark?: boolean }) {
   return (
     <section className="py-20" style={{ background: dark ? '#1A1A1A' : '#f5f3f0' }} aria-labelledby="videos-heading" id={dark ? 'galerie-videos' : 'home-videos'}>
-      <div className="max-w-6xl mx-auto px-4">
+      <div className="max-w-4xl mx-auto px-4">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(VIDEOS.map((v) => ({
+            '@context': 'https://schema.org',
+            '@type': 'VideoObject',
+            name: v.title,
+            description: v.desc,
+            thumbnailUrl: 'https://breizh-pevele.vercel.app' + v.poster,
+            contentUrl: 'https://breizh-pevele.vercel.app' + v.src,
+            uploadDate: v.src.includes('noel') ? '2026-12-27' : '2026-10-18',
+          }))) }}
+        />
         <div className="text-center mb-12">
           <div
             className="inline-block px-4 py-1.5 rounded-full mb-4"
@@ -43,7 +61,7 @@ export default function Videos({ dark = false }: { dark?: boolean }) {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 gap-6">
           {VIDEOS.map((v, i) => (
             <figure
               key={v.src}
@@ -52,6 +70,7 @@ export default function Videos({ dark = false }: { dark?: boolean }) {
             >
               <video
                 controls
+                aria-label={`Vidéo : ${v.title}`}
                 playsInline
                 preload="none"
                 poster={v.poster}

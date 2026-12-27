@@ -1,6 +1,39 @@
 // app/galerie/photos.ts
 
-export const ALL_PHOTOS = [
+export type Photo = {
+  src: string;
+  alt: string;
+  srcSet?: string;
+  width?: number;
+  height?: number;
+  /** Place occupée dans la grille de la galerie (à partir de 500 px de large). */
+  format?: 'grand' | 'large';
+};
+
+const tailles = (nom: string, largeurs: number[]) =>
+  largeurs.map((l) => `/photos/${nom}-${l}.webp ${l}w`).join(', ');
+
+// Photos ajoutées par le code : affichées en tête, en plus de celles de Firebase.
+export const NOUVELLES_PHOTOS: Photo[] = [
+  {
+    src: '/photos/noel-groupe-salle-1204.webp',
+    srcSet: tailles('noel-groupe-salle', [480, 960, 1204]),
+    width: 1204,
+    height: 1600,
+    alt: 'Photo de groupe dans la salle de danse, avec bonnets de Noël et serre-têtes de fête',
+    format: 'grand',
+  },
+  {
+    src: '/photos/noel-gouter-vestiaire-1600.webp',
+    srcSet: tailles('noel-gouter-vestiaire', [480, 960, 1600]),
+    width: 1600,
+    height: 900,
+    alt: 'Pause gourmande de Noël dans le vestiaire, à côté du sapin',
+    format: 'large',
+  },
+];
+
+export const ALL_PHOTOS: Photo[] = [
   { src: '/photos/766feb11-f386-414f-b919-2b5cd684af45.webp', alt: 'Fest-Noz Breizh Pévèle' },
   { src: '/photos/d710c95e-a6be-401b-83d5-80094f47df9c.webp', alt: 'Danse bretonne en cercle' },
   { src: '/photos/38f45ba9-cd83-4e6e-9fbe-f7d585b6552c.webp', alt: 'Breizh Pévèle en action' },
@@ -29,8 +62,6 @@ export const ALL_PHOTOS = [
   { src: '/photos/ad074d29-b3f4-4706-9eee-9dd82ce40e90.webp', alt: 'Breizh Pévèle - liens' },
   { src: '/photos/c684eb3c-a2e5-4231-a0b6-5f94c1916212.webp', alt: 'Plinn danse groupe' },
   { src: '/photos/d4ed72c2-b6f1-46be-92c9-1064215d53c0.webp', alt: 'Cours breton hebdo' },
-  { src: '/photos/d8d2224f-2854-4c5e-905f-a178ba976545.webp', alt: 'Breizh Pévèle rencontres' },
-  { src: '/photos/e1dde26e-005d-425c-85de-e90307070c4a.webp', alt: 'Musique celtique Orchies' },
   { src: '/photos/e44737ff-cb1e-4bd5-96a6-713aa6334d15.webp', alt: 'Fest-noz en Pévèle' },
   { src: '/photos/f90821f6-491b-42f3-95d3-adb4e6945ec2.webp', alt: 'Danse collective Breizh' },
   { src: '/photos/98747d4a-9069-43b3-8333-b1e610a86df9.webp', alt: 'Breizh Pévèle 2024' },

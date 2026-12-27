@@ -6,6 +6,15 @@
 
 Breizh Pevele est une association loi 1901 qui propose des cours de danse bretonne et de musique celtique en Pévèle. L'association organise également des Fest-Noz et participe à la promotion de la culture bretonne dans le Nord de la France.
 
+## Informations pratiques
+
+- Jour et horaire : tous les samedis de 15h à 17h, hors vacances scolaires
+- Adresse : Salle Marypomme — Oiseau Lyre, 18 rue Gaston Leroy, 59310 Orchies
+- Public : à partir de 10 ans, tous niveaux, débutants bienvenus
+- Tarif : 30 € par an + 1 € d'adhésion ; premier cours gratuit
+- Inscription : https://www.helloasso.com/associations/breizh-pevele
+- Email : breizhpevele@gmail.com
+
 ## Pages
 
 - [Accueil](https://breizh-pevele.vercel.app/) : Présentation de l'association

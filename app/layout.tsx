@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://breizh-pevele.vercel.app'),
   title: {
     default: 'Breizh Pevele | Danse & Musique Bretonne à Orchies (59)',
-    template: '%s | Breizh Pevele',
+    template: '%s | Breizh Pévèle',
   },
   description:
     "Cours de danse bretonne et musique celtique tous les samedis à Orchies (Nord). Rejoignez l'association Breizh Pevele pour découvrir le Fest-Noz et la culture bretonne en Pévèle !",
