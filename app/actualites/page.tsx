@@ -6,16 +6,17 @@ import Footer from '@/components/Footer';
 import Image from 'next/image';
 import { subscribeActualites, type Actualite } from '@/lib/firestore';
 import { Timestamp } from 'firebase/firestore';
+import { FEST_NOZ } from '@/lib/festNoz';
 
 // Événements annoncés dans le code, affichés avec ceux saisis dans l'administration
 const EVENEMENTS_ANNONCES: Actualite[] = [
   {
     id: 'fest-noz-2027',
-    titre: '8e Fest-Noz Breizh Pévèle',
-    date: '2027-03-20',
-    heure: '20h00',
-    lieu: 'Salle du restaurant scolaire — Orchies',
-    description: 'La huitième édition de notre fest-noz. Entrée : 8 €, gratuit pour les moins de 2 ans. Billetterie en ligne. Renseignements : breizhpevele@gmail.com',
+    titre: FEST_NOZ.titre,
+    date: FEST_NOZ.date,
+    heure: FEST_NOZ.heure,
+    lieu: FEST_NOZ.lieu,
+    description: `Avec ${FEST_NOZ.groupes.join(', ')}. Buvette et restauration sur place. Entrée : 8 €, gratuit pour les moins de 16 ans. Renseignements : breizhpevele@gmail.com`,
     imageUrl: '',
     createdAt: Timestamp.fromDate(new Date('2026-12-27')),
   },
@@ -61,6 +62,16 @@ function EventCard({ event }: { event: Actualite }) {
         <p style={{ fontFamily: 'var(--font-opensans)', fontSize: '0.875rem', color: '#4a4a4a', lineHeight: 1.65 }}>
           {event.description}
         </p>
+        {event.date === FEST_NOZ.date && (
+          <div className="mt-4">
+            <a href={FEST_NOZ.lien} target="_blank" rel="noopener noreferrer" className="inline-block px-5 py-2.5 rounded-xl font-semibold text-sm text-white" style={{ background: '#0E676D', fontFamily: 'var(--font-montserrat)', textDecoration: 'none' }}>
+              Réserver ma place
+            </a>
+            <a href={FEST_NOZ.affiche} target="_blank" rel="noopener noreferrer" className="block mt-4 max-w-sm" aria-label="Voir l’affiche en grand">
+              <Image src={FEST_NOZ.affiche} alt={FEST_NOZ.alt} width={1206} height={1686} sizes="(max-width: 640px) 80vw, 384px" className="w-full h-auto rounded-xl" />
+            </a>
+          </div>
+        )}
       </div>
     </article>
   );

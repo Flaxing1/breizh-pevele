@@ -6,6 +6,7 @@ import Videos from '@/components/Videos';
 import Image from 'next/image';
 import Link from 'next/link';
 import { NOUVELLES_PHOTOS } from './galerie/photos';
+import { FEST_NOZ } from '@/lib/festNoz';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
@@ -94,6 +95,22 @@ export default function Home() {
         <Hero />
 
         {/* Section aperçu des rubriques */}
+        <section className="py-16" style={{ background: '#0a4f54' }} aria-labelledby="festnoz-heading">
+          <div className="max-w-4xl mx-auto px-4 flex flex-col sm:flex-row items-center gap-8">
+            <Link href="/actualites" className="w-56 flex-shrink-0">
+              <Image src={FEST_NOZ.affiche} alt={FEST_NOZ.alt} width={1206} height={1686} sizes="224px" className="w-full h-auto rounded-xl" />
+            </Link>
+            <div className="text-center sm:text-left" style={{ color: 'white', fontFamily: 'var(--font-opensans)' }}>
+              <h2 id="festnoz-heading" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 900, fontSize: '1.8rem', marginBottom: '0.6rem' }}>{FEST_NOZ.titre}</h2>
+              <p style={{ fontSize: '1.05rem', marginBottom: '0.4rem' }}>Samedi 20 mars 2027 à 19h, salle du restaurant scolaire, Orchies</p>
+              <p style={{ marginBottom: '1.4rem' }}>Entrée 8 €, gratuit pour les moins de 16 ans</p>
+              <a href={FEST_NOZ.lien} target="_blank" rel="noopener noreferrer" className="inline-block px-6 py-3 rounded-xl font-semibold" style={{ background: '#BA9C5A', color: '#1A1A1A', fontFamily: 'var(--font-montserrat)', textDecoration: 'none' }}>
+                Réserver ma place
+              </a>
+            </div>
+          </div>
+        </section>
+
         <section className="py-24" style={{ background: '#f5f3f0' }} aria-labelledby="rubriques-heading">
           <div className="max-w-6xl mx-auto px-4">
             <div className="text-center mb-14">
