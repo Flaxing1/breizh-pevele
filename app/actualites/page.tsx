@@ -7,39 +7,23 @@ import Image from 'next/image';
 import { subscribeActualites, type Actualite } from '@/lib/firestore';
 import { Timestamp } from 'firebase/firestore';
 
-// Données de secours si Firestore non configuré
-const DEMO_EVENTS: Actualite[] = [
+// Événements annoncés dans le code, affichés avec ceux saisis dans l'administration
+const EVENEMENTS_ANNONCES: Actualite[] = [
   {
-    id: 'demo-1',
-    titre: 'Reprise des cours — Rentrée 2025',
-    date: '2025-09-06',
-    heure: '15h00',
-    lieu: 'Salle Marypomme — Oiseau Lyre',
-    description: 'La saison 2025-2026 commence ! Venez rejoindre la ronde pour notre premier cours de la rentrée. Nouveaux adhérents bienvenus, premier cours gratuit !',
-    imageUrl: '',
-    createdAt: Timestamp.fromDate(new Date('2025-08-01')),
-  },
-  {
-    id: 'demo-2',
-    titre: 'Fest-Noz de rentrée',
-    date: '2025-10-11',
+    id: 'fest-noz-2027',
+    titre: '8e Fest-Noz Breizh Pévèle',
+    date: '2027-03-20',
     heure: '20h00',
-    lieu: 'Salle des Fêtes — Orchies',
-    description: 'Grande soirée de Fest-Noz pour fêter la rentrée ! Musiques bretonnes live, danses, buvette. Entrée libre, venez nombreux !',
+    lieu: 'Salle du restaurant scolaire — Orchies',
+    description: 'La huitième édition de notre fest-noz. Entrée : 8 €, gratuit pour les moins de 2 ans. Billetterie en ligne. Renseignements : breizhpevele@gmail.com',
     imageUrl: '',
-    createdAt: Timestamp.fromDate(new Date('2025-09-01')),
-  },
-  {
-    id: 'demo-3',
-    titre: 'Stage Inter-associations Pévèle',
-    date: '2025-11-15',
-    heure: '14h00',
-    lieu: 'Gymnase Municipal — Orchies',
-    description: 'Stage en partenariat avec les associations bretonnes du Nord. Au programme : Plinn, Gavotte de Cornouaille et suite d\'ensemble. Inscription obligatoire.',
-    imageUrl: '',
-    createdAt: Timestamp.fromDate(new Date('2025-10-01')),
+    createdAt: Timestamp.fromDate(new Date('2026-12-27')),
   },
 ];
+
+// Ajoute les événements du code, sauf si l'administration en a déjà un à la même date
+const avecAnnonces = (data: Actualite[]) =>
+  [...data, ...EVENEMENTS_ANNONCES.filter((a) => !data.some((e) => e.date === a.date))];
 
 function EventCard({ event }: { event: Actualite }) {
   const d = new Date(event.date + 'T00:00:00');
@@ -92,15 +76,15 @@ export default function ActualitesPage() {
       const unsub = subscribeActualites((data) => {
         received = true;
         const visibleEvents = data.filter(e => e.visible !== false);
-        setEvents(visibleEvents.length > 0 ? visibleEvents : DEMO_EVENTS);
+        setEvents(avecAnnonces(visibleEvents));
         setLoading(false);
       });
       const timeout = setTimeout(() => {
-        if (!received) { setLoading(false); setEvents(DEMO_EVENTS); }
+        if (!received) { setLoading(false); setEvents(EVENEMENTS_ANNONCES); }
       }, 3000);
       return () => { unsub(); clearTimeout(timeout); };
     } catch {
-      setEvents(DEMO_EVENTS);
+      setEvents(EVENEMENTS_ANNONCES);
       setLoading(false);
     }
   }, []);
